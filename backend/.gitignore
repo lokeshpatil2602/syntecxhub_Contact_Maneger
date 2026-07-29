@@ -1,0 +1,7 @@
+node_modules
+.env
+uploads/avatars/*
+uploads/csv/*
+!uploads/avatars/.gitkeep
+!uploads/csv/.gitkeep
+*.log
