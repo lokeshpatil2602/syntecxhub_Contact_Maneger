@@ -26,6 +26,9 @@ app.use(
 const allowedOrigins = [
   process.env.CLIENT_URL || 'http://localhost:5173',
   'http://localhost:3000',
+  'http://localhost:5173',
+  // Vercel preview & production domains
+  /https:\/\/.*\.vercel\.app$/,
 ];
 
 app.use(
@@ -33,7 +36,11 @@ app.use(
     origin: (origin, callback) => {
       // Allow requests with no origin (e.g. mobile apps, curl)
       if (!origin) return callback(null, true);
-      if (allowedOrigins.includes(origin)) return callback(null, true);
+      // Check string origins and regex patterns
+      const allowed = allowedOrigins.some((o) =>
+        typeof o === 'string' ? o === origin : o.test(origin)
+      );
+      if (allowed) return callback(null, true);
       callback(new Error(`CORS policy: origin ${origin} is not allowed`));
     },
     credentials: true,
